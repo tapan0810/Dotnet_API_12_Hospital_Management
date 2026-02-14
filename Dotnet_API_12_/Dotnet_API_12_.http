@@ -1,0 +1,6 @@
+@Dotnet_API_12__HostAddress = http://localhost:5027
+
+GET {{Dotnet_API_12__HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
