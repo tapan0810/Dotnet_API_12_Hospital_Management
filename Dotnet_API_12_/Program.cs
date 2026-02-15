@@ -1,5 +1,10 @@
 using Dotnet_API_12_.Data;
+using Dotnet_API_12_.Helpers;
+using Dotnet_API_12_.Services.AuthServices;
+using Dotnet_API_12_.Services.HospitalServices;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,12 +17,19 @@ builder.Services.AddOpenApi();
 builder.Services.AddDbContext<HospitalContextDb>(options
     =>options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnnection")));
 
+builder.Services.AddScoped<IHospitalService, HospitalService>();
+
+builder.Services.AddScoped<IAuthService, AuthService>();
+
+builder.Services.AddScoped<ITokenGenerator, TokenGenerator>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
